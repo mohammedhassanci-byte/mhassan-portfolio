@@ -336,3 +336,49 @@ body { background: #060a14; }
 .pf-copy { margin: 48px 0 0; font-size: 11px; letter-spacing: 0.14em; color: #565e6e; }
 
 html { scroll-behavior: smooth; }
+
+/* Video editing */
+.pf-videos { padding-top: 64px; }
+.pf-videonote {
+    margin: 18px 0 0; font-size: 15px; line-height: 1.65; color: #aeb6c8; max-width: 56ch;
+}
+.pf-videogrid {
+    margin-top: 26px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px;
+}
+@media (min-width: 700px) { .pf-videogrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; } }
+@media (min-width: 1080px) { .pf-videogrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; } }
+.pf-video { margin: 0; }
+@media (max-width: 699px) {
+    .pf-video:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+}
+.pf-videobtn {
+    position: relative; display: block; width: 100%; padding: 0; cursor: pointer;
+    border: 1px solid rgba(242, 245, 251, 0.08); border-radius: 14px; overflow: hidden;
+    background: #0a1020; aspect-ratio: 9 / 16;
+    transition: border-color 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+.pf-videobtn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pf-videobtn:hover {
+    border-color: rgba(58, 117, 255, 0.65);
+    box-shadow: 0 14px 44px rgba(58, 117, 255, 0.22);
+}
+.pf-play {
+    position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+    border-radius: 50%; background: rgba(6, 10, 20, 0.6); border: 1.5px solid rgba(242, 245, 251, 0.6);
+}
+.pf-play::after {
+    content: ""; position: absolute; left: 19px; top: 17px;
+    border-left: 15px solid #f2f5fb; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+}
+.pf-videodur {
+    position: absolute; right: 8px; bottom: 8px; padding: 3px 7px; border-radius: 999px;
+    background: rgba(6, 10, 20, 0.72); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #d5dbe8;
+}
+.pf-video video {
+    display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+    border-radius: 14px; background: #000; border: 1px solid rgba(58, 117, 255, 0.45);
+}
+.pf-videocap { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+.pf-videonum { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #3a75ff; }
+.pf-videotitle { font-size: 13px; font-weight: 600; color: #d5dbe8; line-height: 1.35; }

@@ -74,8 +74,37 @@
       return '<section class="pf-lane" id="lane-' + (k + 1) + '"><div class="pf-lanehead"><span class="pf-lanenum">' + pad(k + 1) + '</span><h3 class="pf-lanetitle">' + esc(l.title) + '</h3><span class="pf-lanetag">' + esc(l.tag) + '</span></div>' +
         (projects ? '<div class="pf-projects">' + projects + '</div>' : '<div class="pf-gap"><p class="pf-gaptext">Coming soon.</p></div>') +
         (l.more_link ? '<a class="pf-more" href="' + esc(l.more_link) + '" target="_blank" rel="noopener noreferrer">MORE ' + esc(String(l.title).toUpperCase()) + ' →</a>' : '') + '</section>';
+    });
+    return { grid: grid, secs: insertVideos(secs, lanes) };
+  }
+
+  function videosHtml() {
+    var v = D.videos;
+    if (!v || !(v.items || []).length) return '';
+    var cards = v.items.map(function (it, i) {
+      return '<figure class="pf-video"><button class="pf-videobtn" type="button" data-src="' + esc(it.src) + '" aria-label="Play ' + esc(it.title || 'video') + '">' +
+        '<img src="' + esc(it.poster) + '" alt="' + esc(it.title || '') + '" loading="lazy" />' +
+        '<span class="pf-play" aria-hidden="true"></span>' +
+        (it.duration ? '<span class="pf-videodur">' + esc(it.duration) + '</span>' : '') +
+        '</button><figcaption class="pf-videocap"><span class="pf-videonum">' + pad(i + 1) + '</span><span class="pf-videotitle" dir="auto">' + esc(it.title || '') + '</span></figcaption></figure>';
     }).join('');
-    return { grid: grid, secs: secs };
+    return '<section class="pf-lane pf-videos" id="edits"><div class="pf-lanehead"><span class="pf-lanenum">&#9654;</span><h3 class="pf-lanetitle">' + esc(v.label || 'VIDEO EDITING') + '</h3>' + (v.tag ? '<span class="pf-lanetag">' + esc(v.tag) + '</span>' : '') + '</div>' +
+      (v.note ? '<p class="pf-videonote">' + esc(v.note) + '</p>' : '') +
+      '<div class="pf-videogrid">' + cards + '</div>' +
+      (v.folder_url ? '<a class="pf-more" href="' + esc(v.folder_url) + '" target="_blank" rel="noopener noreferrer">' + esc(v.folder_label || 'SEE THE FULL COLLECTION') + ' →</a>' : '') +
+      '</section>';
+  }
+
+  function insertVideos(secs, lanes) {
+    var v = D.videos;
+    if (!v || !(v.items || []).length) return secs.join('');
+    var html = videosHtml();
+    var want = String(v.after_lane || 'collage').toLowerCase();
+    var at = -1;
+    lanes.forEach(function (l, k) { if (at < 0 && String(l.title || '').toLowerCase().indexOf(want) >= 0) at = k; });
+    var out = secs.slice();
+    if (at >= 0) out.splice(at + 1, 0, html); else out.push(html);
+    return out.join('');
   }
 
   function aboutHtml() {
@@ -105,6 +134,20 @@
       (D.contacts || []).map(function (c) { return '<a class="pf-contact" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer"><span class="pf-contactlabel">' + esc(c.label) + '</span><span class="pf-contactvalue">' + esc(c.value) + '</span></a>'; }).join('') +
       '</div><p class="pf-copy">© ' + new Date().getFullYear() + ' MOHAMED HASSAN</p></footer>';
     buildSlider();
+    document.querySelectorAll('.pf-videobtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var fig = b.parentNode;
+        document.querySelectorAll('.pf-video video').forEach(function (o) { o.pause(); });
+        var vid = document.createElement('video');
+        vid.src = b.getAttribute('data-src');
+        vid.controls = true; vid.autoplay = true; vid.playsInline = true;
+        vid.setAttribute('playsinline', ''); vid.setAttribute('preload', 'metadata');
+        var img = fig.querySelector('img');
+        if (img) vid.poster = img.getAttribute('src');
+        fig.replaceChild(vid, b);
+        var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+    });
     document.querySelectorAll('.pf-card').forEach(function (a) {
       a.addEventListener('mousemove', function (e) {
         if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;

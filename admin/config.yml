@@ -71,6 +71,25 @@ collections:
                 fields:
                   - { label: "اسم العميل", name: name, widget: string }
                   - { label: "اللوجو", name: logo, widget: image }
+          - label: "٧) فيديو المونتاج"
+            name: videos
+            widget: object
+            fields:
+              - { label: "العنوان", name: label, widget: string, default: "VIDEO EDITING" }
+              - { label: "السطر الصغير (مثال: EDIT · UGC · ADS)", name: tag, widget: string }
+              - { label: "الوصف", name: note, widget: text, required: false }
+              - { label: "بعد سيكشن (اسم السيكشن زي ما هو مكتوب)", name: after_lane, widget: string, default: "Collage Art" }
+              - { label: "لينك فولدر الدرايف (كل الشغل)", name: folder_url, widget: string, required: false }
+              - { label: "نص لينك الفولدر", name: folder_label, widget: string, required: false }
+              - label: "الفيديوهات"
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "الاسم", name: title, widget: string }
+                  - { label: "صورة الغلاف", name: poster, widget: image }
+                  - { label: "المدة (مثال: 0:46)", name: duration, widget: string }
+                  - { label: "مسار الفيديو (سيبه زي ما هو)", name: src, widget: string }
           - label: "٥) أول الصفحة"
             name: hero
             widget: object

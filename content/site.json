@@ -398,6 +398,46 @@
       }
     ]
   },
+  "videos": {
+    "label": "VIDEO EDITING",
+    "tag": "EDIT · UGC · ADS",
+    "note": "Short-form edits cut for social: hooks, product beats, captions and sound. Tap one to play.",
+    "after_lane": "Collage Art",
+    "folder_url": "https://drive.google.com/drive/folders/1hL5XAoUcwyQnYq6P13r4RvKz5Nm_YWQU?usp=sharing",
+    "folder_label": "SEE THE FULL COLLECTION",
+    "items": [
+      {
+        "title": "Jevan",
+        "src": "/videos/edit-1.mp4",
+        "poster": "/images/edits/edit-1.jpg",
+        "duration": "0:46"
+      },
+      {
+        "title": "Jevan",
+        "src": "/videos/edit-2.mp4",
+        "poster": "/images/edits/edit-2.jpg",
+        "duration": "0:42"
+      },
+      {
+        "title": "بوكس الاعترافات (Gapzy)",
+        "src": "/videos/edit-3.mp4",
+        "poster": "/images/edits/edit-3.jpg",
+        "duration": "1:42"
+      },
+      {
+        "title": "روتين بشرتك بالليل (Gapzy)",
+        "src": "/videos/edit-4.mp4",
+        "poster": "/images/edits/edit-4.jpg",
+        "duration": "0:55"
+      },
+      {
+        "title": "Gapzy Secret Santa",
+        "src": "/videos/edit-5.mp4",
+        "poster": "/images/edits/edit-5.jpg",
+        "duration": "1:10"
+      }
+    ]
+  },
   "hero": {
     "hello": "Hello,",
     "name_line1": "I'M MOHAMED",
