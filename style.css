@@ -294,7 +294,7 @@ body { background: #060a14; }
 .pf-clientrow {
     list-style: none; margin: 0; padding: 0;
     display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-    gap: 24px 32px;
+    gap: 24px 20px;
 }
 .pf-client { display: flex; align-items: center; justify-content: center; margin: 0; }
 .pf-client img {
