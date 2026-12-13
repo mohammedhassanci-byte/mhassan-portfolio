@@ -78,6 +78,19 @@
     return { grid: grid, secs: secs };
   }
 
+  function aboutHtml() {
+    var a = D.about;
+    if (!a) return '';
+    if (typeof a === 'string') return '<p class="pf-about">' + esc(a) + '</p>';
+    var fig = a.image ? '<figure class="pf-aboutfig"><img src="' + esc(a.image) + '" alt="Mohamed Hassan" loading="lazy" /></figure>' : '';
+    var copy = (a.lede ? '<p class="pf-aboutlede">' + esc(a.lede) + '</p>' : '') + (a.body ? '<p class="pf-abouttext">' + esc(a.body) + '</p>' : '');
+    var list = a.clients || [];
+    var clients = list.length ? '<div class="pf-clients"><div class="pf-clientshead"><p class="pf-clientslabel">' + esc(a.clients_label || 'SELECTED CLIENTS') + '</p>' + (a.clients_role ? '<p class="pf-clientsrole">' + esc(a.clients_role) + '</p>' : '') + '</div><ul class="pf-clientrow">' + list.map(function (c) {
+      return '<li class="pf-client"><img src="' + esc(c.logo) + '" alt="' + esc(c.name) + '" loading="lazy" /></li>';
+    }).join('') + '</ul></div>' : '';
+    return '<div class="pf-aboutgrid">' + fig + '<div class="pf-aboutcopy">' + copy + '</div></div>' + clients;
+  }
+
   function render() {
     var h = D.hero || {}, L = lanesHtml();
     var wa = D.whatsapp_link || '#';
@@ -87,7 +100,7 @@
       renderSlider() +
       '<section class="pf-section" id="work"><h2 class="pf-h2">SELECTED WORK</h2><div class="pf-grid">' + L.grid + '</div>' + L.secs + '</section>' +
       '<section class="pf-section" id="services"><h2 class="pf-h2">WHAT I DO</h2><div class="pf-services">' + (D.services || []).map(function (s, i) { return '<div class="pf-service"><span class="pf-servicenum">' + pad(i + 1) + '</span><div><h3 class="pf-servicename">' + esc(s.name) + '</h3><p class="pf-servicedetail">' + esc(s.detail) + '</p></div></div>'; }).join('') + '</div></section>' +
-      '<section class="pf-section" id="about"><h2 class="pf-h2">ABOUT</h2><p class="pf-about">' + esc(D.about) + '</p></section>' +
+      '<section class="pf-section" id="about"><h2 class="pf-h2">ABOUT</h2>' + aboutHtml() + '</section>' +
       '<footer class="pf-footer" id="contact"><p class="pf-footkicker">GOT A PROJECT IN MIND?</p><a class="pf-cta" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer"><span class="pf-ctatext">LET&rsquo;S MAKE<br />IT MOVE</span><span class="pf-ctaarrow" aria-hidden="true">→</span></a><div class="pf-contacts">' +
       (D.contacts || []).map(function (c) { return '<a class="pf-contact" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer"><span class="pf-contactlabel">' + esc(c.label) + '</span><span class="pf-contactvalue">' + esc(c.value) + '</span></a>'; }).join('') +
       '</div><p class="pf-copy">© ' + new Date().getFullYear() + ' MOHAMED HASSAN</p></footer>';

@@ -252,6 +252,62 @@ body { background: #060a14; }
     margin: 18px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
     text-transform: uppercase; color: #3a75ff;
 }
+.pf-aboutgrid {
+    margin-top: 34px;
+    display: grid; grid-template-columns: 1fr; gap: 30px; align-items: start;
+}
+@media (min-width: 820px) {
+    .pf-aboutgrid { grid-template-columns: minmax(230px, 0.6fr) 1.4fr; gap: 52px; align-items: center; }
+}
+.pf-aboutfig { margin: 0; max-width: 320px; }
+.pf-aboutfig img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: 14px; background: #0a1020; filter: grayscale(1);
+}
+.pf-aboutlede {
+    margin: 0; font-size: clamp(20px, 2.7vw, 29px); line-height: 1.42;
+    font-weight: 600; color: #f2f5fb; letter-spacing: -0.01em; max-width: 34ch;
+}
+.pf-abouttext {
+    margin: 20px 0 0; font-size: clamp(15px, 1.6vw, 17px); line-height: 1.68;
+    color: #aeb6c8; max-width: 56ch;
+}
+
+/* Clients */
+.pf-clients {
+    margin-top: 46px; padding-top: 26px;
+    border-top: 1px solid rgba(242, 245, 251, 0.12);
+}
+.pf-clientslabel {
+    margin: 0 0 24px; font-size: 11px; font-weight: 800; letter-spacing: 0.18em;
+    text-transform: uppercase; color: #8b93a5;
+}
+.pf-clientshead {
+    display: flex; flex-wrap: wrap; align-items: baseline;
+    justify-content: space-between; gap: 4px 20px;
+}
+.pf-clientshead .pf-clientslabel { margin-bottom: 24px; }
+.pf-clientsrole {
+    margin: 0 0 24px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #565e6e;
+}
+.pf-clientrow {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 24px 32px;
+}
+.pf-client { display: flex; align-items: center; justify-content: center; margin: 0; }
+.pf-client img {
+    display: block; height: 52px; width: auto; max-width: 100%; opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .pf-client:hover img { opacity: 1; }
+}
+@media (min-width: 720px) {
+    .pf-clientrow { justify-content: space-between; gap: 30px 24px; }
+    .pf-client img { height: 82px; }
+}
 
 /* Footer */
 .pf-footer { padding-top: 96px; }

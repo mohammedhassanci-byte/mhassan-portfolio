@@ -57,7 +57,20 @@ collections:
               - { label: "وصف", name: detail, widget: string }
           - label: "٤) عني (About)"
             name: about
-            widget: text
+            widget: object
+            fields:
+              - { label: "الصورة (أبيض وأسود)", name: image, widget: image, required: false }
+              - { label: "الجملة الكبيرة (Lede)", name: lede, widget: text }
+              - { label: "الفقرة", name: body, widget: text }
+              - { label: "عنوان العملاء", name: clients_label, widget: string, default: "SELECTED CLIENTS" }
+              - { label: "دور العملاء (سطر واحد)", name: clients_role, widget: string, default: "Animator & Motion Designer" }
+              - label: "العملاء (لوجوهات)"
+                name: clients
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "اسم العميل", name: name, widget: string }
+                  - { label: "اللوجو", name: logo, widget: image }
           - label: "٥) أول الصفحة"
             name: hero
             widget: object
