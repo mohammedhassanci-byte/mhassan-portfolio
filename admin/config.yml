@@ -78,6 +78,7 @@ collections:
               - { label: "العنوان", name: label, widget: string, default: "VIDEO EDITING" }
               - { label: "السطر الصغير (مثال: EDIT · UGC · ADS)", name: tag, widget: string }
               - { label: "الوصف", name: note, widget: text, required: false }
+              - { label: "صورة كارت السيكشن في شبكة الشغل", name: cover, widget: image, required: false }
               - { label: "بعد سيكشن (اسم السيكشن زي ما هو مكتوب)", name: after_lane, widget: string, default: "Collage Art" }
               - { label: "لينك فولدر الدرايف (كل الشغل)", name: folder_url, widget: string, required: false }
               - { label: "نص لينك الفولدر", name: folder_label, widget: string, required: false }
